@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лента событий</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Лента событий</h1>
+    
+    <div>
+        <button onclick="loadEvents()">Загрузить события</button>
+        <button onclick="showForm()">Добавить событие</button>
+    </div>
+
+    <div id="form" style="display:none;">
+        <h2>Добавить событие</h2>
+        <form id="eventForm" onsubmit="createEvent(event)">
+            <input type="text" id="title" placeholder="Название" required><br>
+            <textarea id="description" placeholder="Описание" required></textarea><br>
+            <input type="date" id="date" required><br>
+            <input type="text" id="category" placeholder="Категория" required><br>
+            <input type="text" id="author" placeholder="Автор" required><br>
+            <button type="submit">Создать</button>
+            <button type="button" onclick="hideForm()">Отмена</button>
+        </form>
+    </div>
+
+    <div>
+        <h3>Фильтры</h3>
+        <input type="text" id="search" placeholder="Поиск">
+        <input type="text" id="categoryFilter" placeholder="Категория">
+        <input type="text" id="authorFilter" placeholder="Автор">
+        <select id="sort">
+            <option value="">Сортировка</option>
+            <option value="date">По дате</option>
+            <option value="title">По названию</option>
+        </select>
+        <button onclick="applyFilters()">Применить</button>
+    </div>
+
+    <div id="events"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
